@@ -277,14 +277,11 @@ update
         // Room 0 is a loading sentinel, not a room to split on.
         if (current.Room != vars.LastRoom)
         {
-            if (vars.IgnoreFirstDoor)
-            {
-                vars.IgnoreFirstDoor = false;
-            }
-            else
+            if (!vars.IgnoreFirstDoor || vars.LastRoom == 276)
             {
                 vars.DoorSplit = vars.LastRoom != 0;
             }
+            vars.IgnoreFirstDoor = false;
         }
         vars.LastRoom = current.Room;
     }
@@ -369,7 +366,7 @@ start
 
 onStart
 {
-    // Ignore the opening room load, but preserve the first real door in a save.
+    // Keep the first-door latch, but let the door tracker split when leaving 276.
     vars.IgnoreFirstDoor = current.Room == 0 || current.Room == 276;
     vars.RunStarted = true;
 }
