@@ -18,7 +18,12 @@ state("pe2")
     ushort PausePlayClock : "pe2.exe", 0x5D99410, 0x691C2;
     ushort PlayTime      : "pe2.exe", 0x5D99410, 0x72174;
     byte ClearCount      : "pe2.exe", 0x5D99410, 0x72176;
+    // McSaveState::battlesWon at gMcSaveData + 0x6CC.
+    ushort BattlesWon    : "pe2.exe", 0x5D99410, 0x72834;
     int PlayClockTicks   : "pe2.exe", 0x5D99410, 0x5ED68;
+    // Live packed flag bytes: 0x167 occupies the low nibble; 0x168 the high.
+    byte RoamerKillsPoolB : "pe2.exe", 0x5D99410, 0x73A37;
+    byte RoamerKillsPoolA : "pe2.exe", 0x5D99410, 0x73A38;
     short EveHP        : "pe2.exe", 0x5D99410, 0x91CF8;
     byte KeyItem0      : "pe2.exe", 0x5D99410, 0x72714;
     byte KeyItem1      : "pe2.exe", 0x5D99410, 0x72715;
@@ -46,10 +51,12 @@ startup
     vars.GluttonPhase2Split = false;
     vars.RTA = TimeSpan.Zero;
     vars.IGT = TimeSpan.Zero;
+    vars.ExterminatedCount = 0;
+    vars.ExterminatedPercent = "0.00%";
 
     settings.Add("doors", true, "Split on every room transition (doors)");
     settings.Add("keyItems", true, "Split when key items are obtained");
-    settings.Add("battles", true, "Split when battles end");
+    settings.Add("battles", true, "Split when Exterminated count increases");
 
     // Keep boss splits opt-in so existing default behavior remains unchanged.
     // The parent enables boss splits globally; each checkpoint stays independent.
@@ -87,6 +94,17 @@ update
         ? TimeSpan.FromSeconds(Math.Floor(
             current.PlayTime * 60.0 + current.PlayClockTicks / 60.0))
         : TimeSpan.Zero;
+    // Match Play Data: battlesWon plus both Neo Ark roamer nibbles, out of 326.
+    int exterminatedCount = current.ValidGame
+        ? current.BattlesWon
+            + (current.RoamerKillsPoolB & 0x0F)
+            + ((current.RoamerKillsPoolA >> 4) & 0x0F)
+        : 0;
+    int exterminatedPercentHundredths = exterminatedCount * 10000 / 326;
+    current.ExterminatedCount = exterminatedCount;
+    vars.ExterminatedCount = exterminatedCount;
+    vars.ExterminatedPercent = (exterminatedPercentHundredths / 100).ToString()
+        + "." + (exterminatedPercentHundredths % 100).ToString("00") + "%";
     vars.StartingNow = false;
 
     if (DateTime.UtcNow >= vars.NextOptionsPoll)
@@ -414,8 +432,8 @@ split
             || (current.KeyItem4 & (~old.KeyItem4 & 0xFF)) != 0
         ))
         || (settings["battles"]
-            && current.BattlePhase == 2
-            && old.BattlePhase != 2)
+            && old.ValidGame
+            && current.ExterminatedCount > old.ExterminatedCount)
         || (settings["bossSplits"] && settings["bossNo9Akropolis"]
             && current.Room == 272
             && current.CurrentObjective == 8

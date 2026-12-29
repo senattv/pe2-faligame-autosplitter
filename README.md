@@ -12,13 +12,29 @@ maintained by faligame.
  * Activate the options for `start`, `split` and `reset`.
 
 # How it works
- 1. Timer starts when you either click "New Game" or select the mode (replay/bounty/scavenger/nightmare)
- 2. Game can be timed in either Real Time Attack (RTA), In-Game Time (IGT) or Load Removal Time (LRT)
+
+1. Timer starts when you either click "New Game" or select the mode
+(replay/bounty/scavenger/nightmare)
+
+2. Game can be timed in either Real Time Attack (RTA), In-Game Time (IGT) or Load Removal Time (LRT)
   - RTA never stops the clock regardless of game state
-  - IGT reads the game's time, which stops in the pause menu, battle triggers and battle results
+  - IGT reads the game's time, which stops in the pause menu, battle triggers
+    and battle results
   - LRT pauses the time while the game is loading camera and door transitions
- 3. You can split at the following checkpoints, and many can be on at the same time:
+
+3. You can split at the following checkpoints, and many can be on at the same
+    time:
   - Door transitions
   - Key items
   - End of battles (useful for 100% runs)
   - Defeating specific bosses
+
+# Variables you can visualize
+
+You can keep multiple variables visible by using the [ASL Var
+Viewer](https://github.com/hawkerm/LiveSplit.ASLVarViewer) plug-in. Examples
+include:
+ - The in-game timer (IGT), to check side-by-side with your current timing
+   method
+ - The exterminated number and %. If you are running 100%, you can monitor if
+   you are on track or if you missed a battle.
