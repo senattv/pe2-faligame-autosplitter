@@ -25,7 +25,7 @@ maintained by faligame.
 3. You can split at the following checkpoints, and many can be on at the same
     time:
   - Door transitions
-  - Key items
+  - Individual key-item splits, selectable in the autosplitter settings
   - End of battles (useful for 100% runs)
   - Defeating specific bosses
 
