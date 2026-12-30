@@ -1,5 +1,7 @@
 # Parasite Eve 2 HD Remaster Autosplitter
 
+![PE2 HD Remaster autosplitter settings](https://raw.githubusercontent.com/senattv/pe2-faligame-autosplitter/main/pe2-autosplitter-screenshot.png)
+
 A scriptable autosplitter for [LiveSplit](https://livesplit.org) to be used on the [Parasite Eve 2 HD Remaster](https://github.com/faligame/Parasite-Eve-2-HD-Remaster),
 maintained by faligame.
 
