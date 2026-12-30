@@ -38,5 +38,6 @@ Viewer](https://github.com/hawkerm/LiveSplit.ASLVarViewer) plug-in. Examples
 include:
  - The in-game timer (IGT), to check side-by-side with your current timing
    method
+ - The number of battles won, which has special logic for horned strangers
  - The exterminated number and %. If you are running 100%, you can monitor if
    you are on track or if you missed a battle.

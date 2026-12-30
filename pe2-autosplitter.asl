@@ -55,6 +55,7 @@ startup
     vars.GluttonPhase2Split = false;
     vars.RTA = TimeSpan.Zero;
     vars.IGT = TimeSpan.Zero;
+    vars.BattlesWon = 0;
     vars.ExterminatedCount = 0;
     vars.ExterminatedPercent = "0.00%";
 
@@ -138,6 +139,7 @@ update
         ? TimeSpan.FromSeconds(Math.Floor(
             current.PlayTime * 60.0 + current.PlayClockTicks / 60.0))
         : TimeSpan.Zero;
+    vars.BattlesWon = current.ValidGame ? current.BattlesWon : 0;
     // Match Play Data: battlesWon plus both Neo Ark roamer nibbles, out of 326.
     int exterminatedCount = current.ValidGame
         ? current.BattlesWon
